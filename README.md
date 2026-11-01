@@ -1,4 +1,4 @@
-# SmartHR (smarthr)
+# SmartHR
 
 <!-- API-EVANGELIST-PROVENANCE:BEGIN -->
 > ### About this repository
@@ -64,173 +64,137 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-SmartHR is a leading Japanese cloud HR, labor, and personnel management SaaS (smarthr.jp). Its public developer API is a **per-tenant REST API**: every customer accesses it at their own subdomain, `https://{tenant}.smarthr.jp/api`, with all resources under a `/v1` path (for example `GET /v1/crews`). There is no single shared API host - the OpenAPI in this repo models the tenant as a server variable rather than a fabricated fixed host.
+SmartHR is a leading Japanese cloud HR, labor, and personnel management SaaS (smarthr.jp). Its per-tenant REST API exposes an organization's employee ("crew") records and the master data around them - departments, employment types, business establishments, and custom field templates - plus webhook subscriptions for change notifications. The API is served from each customer's own tenant subdomain (https://{tenant}.smarthr.jp/api) under a /v1 path, and is authenticated with a per-tenant access token passed as a Bearer token.
 
-**Access model (be honest up front):**
+**Areas:** Human Resources · HRIS · Labor Management · Payroll · Japan · Employees · Personnel · Onboarding · Software-as-a-Service
 
-- **Per-tenant host** - `https://{tenant}.smarthr.jp/api`, where `{tenant}` is the customer's SmartHR subdomain. A separate Sandbox environment is offered for testing.
-- **Auth** - a per-tenant **access token** issued from the SmartHR admin console (OAuth2 access tokens are used for registered apps), passed as `Authorization: Bearer ACCESS_TOKEN`. HTTP Basic with the token as the username (`curl -u ACCESS_TOKEN`) is also accepted.
-- **Region** - Japan. The API reference and most documentation are in Japanese.
-- **Transport** - request/response REST over HTTPS, plus outbound **webhooks** for change notifications. No WebSocket API is documented.
-- **Rate limits** - 5,000 requests/hour and 10 requests/second per access token; 50,000 requests/minute per subdomain.
+## SmartHR on APIs.io
 
-**APIs.json:** [https://raw.githubusercontent.com/api-evangelist/smarthr/refs/heads/main/apis.yml](https://raw.githubusercontent.com/api-evangelist/smarthr/refs/heads/main/apis.yml)
+Everything profiled for SmartHR is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/smarthr/](https://apis.io/providers/smarthr/)** — or go straight to one of the APIs or properties below.
 
-## Grounding and fidelity
+### APIs (7)
 
-The six API groups below, the per-tenant base host, and the `/v1` paths are grounded against SmartHR's published API-overview documentation and the endpoint paths in the community Go SDK ([ktsujichan/smarthr-sdk-go](https://github.com/ktsujichan/smarthr-sdk-go)). Request/response property shapes are representative and modeled from the documented object semantics. SmartHR's official API reference documents **additional real resources** (dependents, bank accounts, payrolls, positions/job titles, tags, companies) that are intentionally **not modeled** here rather than guessed - see `review.yml` for the confirmed-vs-not-modeled breakdown.
+- [SmartHR Business Establishments API](https://apis.io/apis/smarthr/smarthr-business-establishments-api/) — Business establishments (jigyosho) registered for the tenant.
+- [SmartHR Crews API](https://apis.io/apis/smarthr/smarthr-crews-api/) — Employee ("crew") records - the core personnel objects in SmartHR.
+- [SmartHR Custom Field Templates API](https://apis.io/apis/smarthr/smarthr-custom-field-templates-api/) — Templates defining custom fields attached to crew records.
+- [SmartHR Departments API](https://apis.io/apis/smarthr/smarthr-departments-api/) — Organizational departments that crews belong to.
+- [SmartHR Employment Types API](https://apis.io/apis/smarthr/smarthr-employment-types-api/) — Employment type master data (full-time, part-time, contract, etc.).
+- [SmartHR Webhooks API](https://apis.io/apis/smarthr/smarthr-webhooks-api/) — Webhook subscriptions that notify external systems of changes.
+- [SmartHR カスタム家族項目テンプレート API](https://apis.io/apis/smarthr/smarthr-default-api/) — カスタム家族項目テンプレートを操作します
 
-## Tags
+### Published properties
 
-- HR
-- Human Resources
-- HRIS
-- Labor Management
-- Payroll
-- Japan
-- Employees
-- Personnel
-- Onboarding
-- SaaS
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
 
-## Timestamps
+#### AsyncAPI (1)
 
-- **Created:** 2026-07-12
-- **Modified:** 2026-07-12
+Event-driven and webhook contracts.
 
-## APIs
+- [Kufu Smarthr Webhooks](https://apis.io/asyncapis/smarthr/kufu-smarthr-webhooks/)
 
-### SmartHR Crews API
+#### Agentic access (1)
 
-List, create, get, update, delete, and invite employee ("crew") records - the core personnel objects in SmartHR - with pagination, sorting, and filtering by employment status.
+Which operations an agent can call, which act, and which need a human in the loop.
 
-- **Human URL:** [https://developer.smarthr.jp/api](https://developer.smarthr.jp/api)
-- **Base URL:** `https://{tenant}.smarthr.jp/api`
+- [Smarthr Agentic Access](https://apis.io/agentic-access/smarthr/smarthr-agentic-access/)
 
-#### Tags
+#### Collections (7)
 
-- Crews
-- Employees
-- Personnel
+Postman and Open Collection request collections.
 
-#### Properties
+- [SmartHR API](https://apis.io/collections/smarthr/open-smarthr/)
+- [SmartHR Business Establishments API](https://apis.io/collections/smarthr/open-smarthr-business-establishments-api/)
+- [SmartHR Business Establishments Crews API](https://apis.io/collections/smarthr/open-smarthr-crews-api/)
+- [SmartHR Business Establishments Custom Field Templates API](https://apis.io/collections/smarthr/open-smarthr-custom-field-templates-api/)
+- [SmartHR Business Establishments Departments API](https://apis.io/collections/smarthr/open-smarthr-departments-api/)
+- [SmartHR Business Establishments Employment Types API](https://apis.io/collections/smarthr/open-smarthr-employment-types-api/)
+- [SmartHR Business Establishments Webhooks API](https://apis.io/collections/smarthr/open-smarthr-webhooks-api/)
 
-- [Documentation](https://developer.smarthr.jp/api/about_api)
-- [API Reference](https://developer.smarthr.jp/api)
-- [OpenAPI](openapi/smarthr-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/smarthr.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/smarthr.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+#### Security (3)
 
-### SmartHR Departments API
+Authentication, trust centre, and vulnerability disclosure.
 
-Manage the organizational departments that crews belong to - create, list, get, update, and delete departments, including parent/child hierarchy and display ordering.
+- [Kufu Authentication](https://apis.io/security/smarthr/kufu-authentication/)
+- [Smarthr Authentication](https://apis.io/security/smarthr/smarthr-authentication/)
+- [Smarthr Domain Security](https://apis.io/security/smarthr/smarthr-domain-security/)
 
-- **Human URL:** [https://developer.smarthr.jp/api](https://developer.smarthr.jp/api)
-- **Base URL:** `https://{tenant}.smarthr.jp/api`
+#### Plans and pricing (1)
 
-#### Tags
+Published plans, tiers and prices.
 
-- Departments
-- Organization
+- [Smarthr Plans Pricing](https://apis.io/plans/smarthr/smarthr-plans-pricing/)
 
-#### Properties
+#### Rate limits (1)
 
-- [API Reference](https://developer.smarthr.jp/api)
-- [OpenAPI](openapi/smarthr-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/smarthr.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/smarthr.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
+Published request limits.
 
-### SmartHR Employment Types API
+- [Smarthr Rate Limits](https://apis.io/rate-limits/smarthr/smarthr-rate-limits/)
 
-Manage employment type master data (full-time, part-time, contract, and custom types) - create, list, get, update, and delete employment types referenced by crew records.
+#### FinOps (1)
 
-- **Human URL:** [https://developer.smarthr.jp/api](https://developer.smarthr.jp/api)
-- **Base URL:** `https://{tenant}.smarthr.jp/api`
+What the API costs to run, by operation.
 
-#### Tags
+- [Smarthr Finops](https://apis.io/finops/smarthr/smarthr-finops/)
 
-- Employment Types
-- Master Data
+## Where to find this API
 
-#### Properties
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
 
-- [API Reference](https://developer.smarthr.jp/api)
-- [OpenAPI](openapi/smarthr-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/smarthr.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/smarthr.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-### SmartHR Custom Field Templates API
-
-Define and manage the custom field templates that attach additional, organization-specific fields to crew records - text, number, date, enum, and file field types with choice elements.
-
-- **Human URL:** [https://developer.smarthr.jp/api](https://developer.smarthr.jp/api)
-- **Base URL:** `https://{tenant}.smarthr.jp/api`
-
-#### Tags
-
-- Custom Fields
-- Templates
-
-#### Properties
-
-- [API Reference](https://developer.smarthr.jp/api)
-- [OpenAPI](openapi/smarthr-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/smarthr.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/smarthr.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-### SmartHR Business Establishments API
-
-List the business establishments (jigyosho) registered for the tenant, used for social insurance and labor administration filings.
-
-- **Human URL:** [https://developer.smarthr.jp/api](https://developer.smarthr.jp/api)
-- **Base URL:** `https://{tenant}.smarthr.jp/api`
-
-#### Tags
-
-- Business Establishments
-- Social Insurance
-
-#### Properties
-
-- [API Reference](https://developer.smarthr.jp/api)
-- [OpenAPI](openapi/smarthr-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/smarthr.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/smarthr.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-### SmartHR Webhooks API
-
-Create, list, get, update, and delete webhook subscriptions so external systems are notified when crews and other records change - for example to auto-provision cloud accounts at onboarding.
-
-- **Human URL:** [https://developer.smarthr.jp/api/about_webhook](https://developer.smarthr.jp/api/about_webhook)
-- **Base URL:** `https://{tenant}.smarthr.jp/api`
-
-#### Tags
-
-- Webhooks
-- Events
-- Notifications
-
-#### Properties
-
-- [Documentation](https://developer.smarthr.jp/api/about_webhook)
-- [API Reference](https://developer.smarthr.jp/api)
-- [OpenAPI](openapi/smarthr-openapi.yml) — [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
-- [Postman Collection](collections/smarthr.postman_collection.json) — [Postman Collection 2.1](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)
-- [Open Collection](collections/smarthr.opencollection.json) — [Open Collection 1.0](https://schema.opencollection.com/opencollection/v1.0.0.json)
-
-## Common Properties
-
-- [Domain Security](security/smarthr-domain-security.yml)
-- [Authentication](authentication/smarthr-authentication.yml)
-- [GitHub Organization](https://github.com/kufu)
-- [LinkedIn](https://www.linkedin.com/company/smarthr)
 - [Website](https://smarthr.jp/)
 - [Documentation](https://developer.smarthr.jp/)
-- [Plans](plans/smarthr-plans-pricing.yml)
-- [Rate Limits](rate-limits/smarthr-rate-limits.yml)
-- [Fin Ops](finops/smarthr-finops.yml)
+- [GitHub](https://github.com/kufu)
 
-## Maintainers
+## API Evangelist rating
 
-**FN:** Kin Lane
-**Email:** kin@apievangelist.com
+**Kin Score 39.5** — developing · rubric 0.25.0 · scored 2026-10-23
+
+| Facet | Score |
+|---|---|
+| Discoverability | 73.2 |
+| Contract quality | 62.9 |
+| Contract governance | 4.5 |
+| Operational transparency | 34.2 |
+| Developer ergonomics | 48.8 |
+| Access clarity | 7.9 |
+
+**Agent readiness 27.1** — agent-aware
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | derived (partial credit) |
+| Reversibility Documented | — |
+| MCP Server | — |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | documented (partial credit) |
+| OpenAPI Examples | — |
+| Rate Limit Signal | derived (partial credit) |
+| Event Surface Described | yes |
+| Agent Skills | — |
+| Well Known Catalog | — |
+| Consent Identity | — |
+| Agent Card | — |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+| Pagination Ratio | paginated |
+| Operation Distinctiveness | — |
+
+**Regulatory alignment 24.5** — Employment & Payroll
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/smarthr/](https://apis.io/providers/smarthr/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for SmartHR: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/smarthr/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
