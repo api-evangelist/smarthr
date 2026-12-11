@@ -64,7 +64,7 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-SmartHR is a leading Japanese cloud HR, labor, and personnel management SaaS (smarthr.jp). Its per-tenant REST API exposes an organization's employee ("crew") records and the master data around them - departments, employment types, business establishments, and custom field templates - plus webhook subscriptions for change notifications. The API is served from each customer's own tenant subdomain (https://{tenant}.smarthr.jp/api) under a /v1 path, and is authenticated with a per-tenant access token passed as a Bearer token.
+SmartHR is a leading Japanese cloud‑based Human Resources platform offering comprehensive SaaS solutions for employee management, payroll, labor compliance, and personnel data. Its multi‑tenant REST API allows secure access to crew (employee) records, department structures, employment types, business establishments, and customizable field templates, with webhook support for real‑time change notifications. Each tenant operates under its own subdomain (https://{tenant}.smarthr.jp/api) using Bearer token authentication, providing a robust, scalable foundation for modern HR operations across Japan.
 
 **Areas:** Human Resources · HRIS · Labor Management · Payroll · Japan · Employees · Personnel · Onboarding · Software-as-a-Service
 
@@ -96,7 +96,34 @@ Event-driven and webhook contracts.
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Smarthr Agentic Access](https://apis.io/agentic-access/smarthr/smarthr-agentic-access/)
+- [SmartHR Agentic Access](https://apis.io/agentic-access/smarthr/smarthr-agentic-access/)
+
+#### JSON Schema (16)
+
+The data models the API reads and writes.
+
+- [BizEstablishment](https://apis.io/schemas/smarthr/smarthr-biz-establishment/)
+- [Crew](https://apis.io/schemas/smarthr/smarthr-crew/)
+- [CrewCustomFieldTemplate](https://apis.io/schemas/smarthr/smarthr-crew-custom-field-template/)
+- [CrewCustomFieldTemplateInput](https://apis.io/schemas/smarthr/smarthr-crew-custom-field-template-input/)
+- [CrewInput](https://apis.io/schemas/smarthr/smarthr-crew-input/)
+- [Department](https://apis.io/schemas/smarthr/smarthr-department/)
+- [DepartmentInput](https://apis.io/schemas/smarthr/smarthr-department-input/)
+- [Dependent](https://apis.io/schemas/smarthr/smarthr-dependent/)
+- [EmploymentType](https://apis.io/schemas/smarthr/smarthr-employment-type/)
+- [EmploymentTypeInput](https://apis.io/schemas/smarthr/smarthr-employment-type-input/)
+- [patchV1CrewsId](https://apis.io/schemas/smarthr/smarthr-patch-v1-crews-id/)
+- [postV1Crews](https://apis.io/schemas/smarthr/smarthr-post-v1-crews/)
+- [putV1CrewsId](https://apis.io/schemas/smarthr/smarthr-put-v1-crews-id/)
+- [TaxWithholdingSlip](https://apis.io/schemas/smarthr/smarthr-tax-withholding-slip/)
+- [Webhook](https://apis.io/schemas/smarthr/smarthr-webhook/)
+- [WebhookInput](https://apis.io/schemas/smarthr/smarthr-webhook-input/)
+
+#### JSON-LD (1)
+
+Linked-data contexts for the provider's vocabulary.
+
+- [Smarthr Context](https://apis.io/jsonld/smarthr/smarthr-context/)
 
 #### Collections (7)
 
@@ -110,31 +137,45 @@ Postman and Open Collection request collections.
 - [SmartHR Business Establishments Employment Types API](https://apis.io/collections/smarthr/open-smarthr-employment-types-api/)
 - [SmartHR Business Establishments Webhooks API](https://apis.io/collections/smarthr/open-smarthr-webhooks-api/)
 
-#### Security (3)
+#### Overlays (1)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [SmartHR Default Api Certification Overlay](https://apis.io/overlays/smarthr/smarthr-default-api-certification-overlay/)
+
+#### Governance rules (1)
+
+Spectral rulesets for the provider's contracts.
+
+- [SmartHR API Rules](https://apis.io/rules/smarthr/smarthr-rules/)
+
+#### Security (5)
 
 Authentication, trust centre, and vulnerability disclosure.
 
 - [Kufu Authentication](https://apis.io/security/smarthr/kufu-authentication/)
-- [Smarthr Authentication](https://apis.io/security/smarthr/smarthr-authentication/)
-- [Smarthr Domain Security](https://apis.io/security/smarthr/smarthr-domain-security/)
+- [SmartHR Authentication](https://apis.io/security/smarthr/smarthr-authentication/)
+- [SmartHR Domain Security](https://apis.io/security/smarthr/smarthr-domain-security/)
+- [SmartHR Trust Center](https://apis.io/security/smarthr/smarthr-trust-center/)
+- [SmartHR Vulnerability Disclosure](https://apis.io/security/smarthr/smarthr-vulnerability-disclosure/)
 
 #### Plans and pricing (1)
 
 Published plans, tiers and prices.
 
-- [Smarthr Plans Pricing](https://apis.io/plans/smarthr/smarthr-plans-pricing/)
+- [SmartHR Plans Pricing](https://apis.io/plans/smarthr/smarthr-plans-pricing/)
 
 #### Rate limits (1)
 
 Published request limits.
 
-- [Smarthr Rate Limits](https://apis.io/rate-limits/smarthr/smarthr-rate-limits/)
+- [SmartHR Rate Limits](https://apis.io/rate-limits/smarthr/smarthr-rate-limits/)
 
 #### FinOps (1)
 
 What the API costs to run, by operation.
 
-- [Smarthr Finops](https://apis.io/finops/smarthr/smarthr-finops/)
+- [SmartHR Finops](https://apis.io/finops/smarthr/smarthr-finops/)
 
 ## Where to find this API
 
@@ -142,22 +183,27 @@ Links to the company's own pages. This repository publishes no copy of their spe
 
 - [Website](https://smarthr.jp/)
 - [Documentation](https://developer.smarthr.jp/)
+- [Pricing](https://smarthr.jp/pricing/)
+- [Support](https://support.smarthr.jp/ja/)
+- [Security](https://smarthr.jp/about/security/)
+- [Compliance](https://smarthr.jp/about/security/)
+- [Terms of service](https://smarthr.jp/terms/)
 - [GitHub](https://github.com/kufu)
 
 ## API Evangelist rating
 
-**Kin Score 39.5** — developing · rubric 0.25.0 · scored 2026-10-23
+**Kin Score 40.6** — developing · rubric 0.30.0 · scored 2026-12-05
 
 | Facet | Score |
 |---|---|
 | Discoverability | 73.2 |
-| Contract quality | 62.9 |
-| Contract governance | 4.5 |
-| Operational transparency | 34.2 |
+| Contract quality | 65.9 |
+| Contract governance | 18.2 |
+| Operational transparency | 33.3 |
 | Developer ergonomics | 48.8 |
-| Access clarity | 7.9 |
+| Access clarity | 6.4 |
 
-**Agent readiness 27.1** — agent-aware
+**Agent readiness 29.3** — agent-ready
 
 | Agent-readiness dimension | Result |
 |---|---|
@@ -167,10 +213,10 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | MCP Server | — |
 | Auth Clarity | bearer (partial credit) |
 | Idempotency | — |
-| Error Semantics | documented (partial credit) |
+| Error Semantics | verified |
 | OpenAPI Examples | — |
 | Rate Limit Signal | derived (partial credit) |
-| Event Surface Described | yes |
+| Event Surface Described | verified |
 | Agent Skills | — |
 | Well Known Catalog | — |
 | Consent Identity | — |
@@ -182,8 +228,13 @@ Links to the company's own pages. This repository publishes no copy of their spe
 | Agentic Commerce | — |
 | Pagination Ratio | paginated |
 | Operation Distinctiveness | — |
+| MCP Tool Quality | na |
+| Onboarding Descriptor | — |
+| Dns Aid Index | na |
+| Markdown Negotiation | na |
+| Unattended Agent Grants | na |
 
-**Regulatory alignment 24.5** — Employment & Payroll
+**Regulatory alignment 18.6** — Employment & Payroll
 
 The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/smarthr/](https://apis.io/providers/smarthr/).
 
